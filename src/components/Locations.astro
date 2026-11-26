@@ -1,0 +1,57 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+import { directions, contacts, mailto } from "../data/site";
+// Open by default: a highway, so kilometre marks are visible at once.
+const openId = "dir-kyiv";
+---
+<Section id="locations" rec="R-103" class="loc">
+  <div class="container">
+    <div class="loc__head">
+      <h2>Де стоять наші площини</h2>
+      <p class="loc__intro">Оберіть місто, трасу чи райцентр: на лінії зупинками позначені адреси щитів і призм.</p>
+    </div>
+    <div class="dirs" data-dirs>
+      {directions.map((d, i) => (
+        <div class:list={["dir", { "is-open": d.id === openId }]} data-dir style={`--row:${i + 1}`}>
+          <h3 class="dir__title" id={d.id}>
+            <button class="dir__btn" type="button" aria-expanded={d.id === openId ? "true" : "false"} aria-controls={`${d.id}-panel`}>
+              <span class="dir__mark" aria-hidden="true"></span>
+              <span class="dir__name">{d.name}</span>
+              <svg class="dir__chev" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" /></svg>
+            </button>
+          </h3>
+          <div class="dir__panel" id={`${d.id}-panel`} role="region" aria-labelledby={d.id}>
+            <p class="dir__route">{d.route}</p>
+            <ol class="stations">
+              {d.stations.map((s) => (
+                <li class="station">
+                  <span class="station__place">{s.place}</span>
+                  {(s.side || s.km) && (
+                    <span class="station__meta">
+                      {s.km && <span class="num">{s.km}</span>}
+                      {s.side && <span>{s.side}</span>}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <div class="dir__cta">
+              <p class="dir__ask">Наявність і ціну на ваші дати уточнимо.</p>
+              <div class="dir__actions">
+                <a class="btn btn--primary" href={contacts.phoneHref}>Подзвонити</a>
+                <a class="btn btn--ghost nowrap" href={mailto(d.subject)}>Написати листом</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div class="loc__foot">
+        <p class="loc__note">Перелік адрес довідковий, актуальну наявність підтвердимо.</p>
+        <FutureLink note="Розділ у розробці" class="future">Усі площини на карті</FutureLink>
+        <a class="textlink" href="#print">Друк постера теж у нас <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</Section>

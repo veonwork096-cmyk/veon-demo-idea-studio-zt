@@ -1,0 +1,21 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts } from "../data/site";
+---
+<footer class="ftr on-ink">
+  <div class="container ftr__in">
+    <div class="ftr__col">
+      <p class="ftr__name">Ідея-Студія</p>
+      <p class="ftr__legal">{contacts.legalName}</p>
+    </div>
+    <div class="ftr__col">
+      <a class="ftr__link num" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      <a class="ftr__link" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+      <p class="ftr__addr">{contacts.address}</p>
+    </div>
+    <ul class="ftr__col ftr__future">
+      <li><FutureLink note="Розділ у розробці" class="future">Про компанію</FutureLink></li>
+      <li><FutureLink note="Розділ у розробці" class="future">Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>

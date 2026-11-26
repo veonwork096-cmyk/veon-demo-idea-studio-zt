@@ -1,0 +1,15 @@
+---
+import Section from "./Section.astro";
+import { contacts } from "../data/site";
+---
+<Section id="about" class="about">
+  <div class="container about__in">
+    <h2 class="about__claim">Власні щити й призми та друк під ключ у Житомирі й області</h2>
+    <dl class="facts">
+      <div><dt>Що робимо</dt><dd>Розміщуємо рекламу на власних площинах і друкуємо поліграфію.</dd></div>
+      <div><dt>Де</dt><dd>Житомир, траси на Київ, Рівне й Бердичів, Черняхів і Хорошів.</dd></div>
+      <div><dt>Офіс</dt><dd>{contacts.address}</dd></div>
+      <div><dt>Юридична назва</dt><dd>{contacts.legalName}</dd></div>
+    </dl>
+  </div>
+</Section>

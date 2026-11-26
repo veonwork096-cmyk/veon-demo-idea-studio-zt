@@ -1,0 +1,63 @@
+/* Hallmark · shape: route-map index (hero field, lines with stations, true-proportion formats, graphite list, contacts field) · genre: editorial · theme: custom · job: book · idea: "сайт — схема маршрутів Житомира: місто й три траси як лінії, кожна площина — зупинка на лінії, жовтий — колір дорожнього покажчика" · vibe: "road sign, local, plain-spoken, dense where it lists"
+ * paper: #FFFFFF · surface: absolute · accent: #FFD400 · display: Sofia Sans Condensed · body: Sofia Sans · hero: yellow field, three-line condensed headline, call button, route strip from the Zhytomyr node to five lines · nav: white sticky bar, logo, four anchors, phone button · footer: graphite band with legal name, contacts, future pages · imagery: none · signature: route lines from the Zhytomyr node with real addresses and kilometres as stations
+ * axes: light/display-condensed/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E (no photos), carried by the route scheme and true-proportion format frames instead of stand-ins */
+/* Hallmark · waive 7b · --color-bg #FFFFFF, --color-on-ink #FFFFFF · white paper is a fixed colour of the approved concept (veon-concept colors, #FFFFFF for lists and reading; white text on graphite 13.99:1) */
+/* Hallmark · waive 23 · .hero and .contacts fill with --color-accent · the yellow field is the client's brand colour used as a road-sign surface; posture committed, concept §5 Look and §8 */
+/* Hallmark · waive 81 · .frame--prism, .frame__raster · format frames are schematic drawings of the products (prism slats, video raster); the client has no photos of its own boards (concept §5 Images: no stock, schemes instead) */
+/* Hallmark · answer F4 · .on-ink .btn--primary · the graphite print block cannot carry the black primary; its primary inverts to yellow, still one primary per block */
+/* Client design tokens from design/concept.md (veon-concept: colors #FFD400 #16171A #2A2C30 #FFFFFF #EFEFEB #575A60; fonts Sofia Sans Condensed + Sofia Sans). */
+:root {
+  /* colour roles */
+  --color-bg: #FFFFFF;
+  --color-text: #16171A;
+  --color-accent: #FFD400;
+  --color-accent-ink: #16171A;
+  --color-ink: #2A2C30;
+  --color-footer: #16171A;
+  --color-alt: #EFEFEB;
+  --color-muted: #575A60;
+  --color-muted-on-accent: #4A4300;
+  --color-muted-on-ink: #B9BBC0;
+  --color-on-ink: #FFFFFF;
+
+  /* type */
+  --font-display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Sofia Sans", system-ui, sans-serif;
+  --fs-h1: clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem);
+  --fs-h2: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  --fs-h3: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --fs-lead: 1.25rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-phone: clamp(3rem, 1.6rem + 6vw, 7.5rem);
+  --lh-display: 0.98;
+
+  /* space: 8px rhythm */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-12: 6rem;
+  --s-16: 8rem;
+  --space: clamp(1.25rem, 4vw, 4rem);
+  --gutter: 1.5rem;
+  --container: 1280px;
+  --header-h: 72px;
+  --line: 4px;
+  --tap: 44px;
+  --btn-h: 52px;
+  --radius: 0;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-tab: 250ms;
+  --dur-draw: 700ms;
+}
+@media (max-width: 47.99rem) {
+  :root { --header-h: 64px; }
+}

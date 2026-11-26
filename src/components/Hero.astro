@@ -1,0 +1,45 @@
+---
+import Section from "./Section.astro";
+import Arrow from "./Arrow.astro";
+import { contacts } from "../data/site";
+// Route strip: rows from top to bottom; the city line runs straight out of the node.
+const routes = [
+  { href: "#dir-kyiv", label: "Траса на Київ" },
+  { href: "#dir-rivne", label: "Траса на Рівне" },
+  { href: "#dir-misto", label: "Місто" },
+  { href: "#dir-berdychiv", label: "Траса на Бердичів" },
+  { href: "#dir-raion", label: "Черняхів і Хорошів" },
+];
+const ys = [22, 66, 110, 154, 198];
+---
+<Section id="hero" rec="R-101" class="hero">
+  <div class="container hero__in">
+    <div class="hero__text">
+      <h1 class="hero__title" data-rec="R-110,R-301,R-304">Реклама на білбордах і призмах у Житомирі та на трасах області</h1>
+      <p class="hero__lead">Власні щити й призми в місті та на трасах на Київ, Рівне й Бердичів, а ще поліграфія під ключ — від дизайну до пакування.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--lg nowrap" href={contacts.phoneHref}>Подзвонити <span class="num">{contacts.phoneDisplay}</span></a>
+        <a class="btn btn--ghost btn--lg" href="#locations">Обрати район або трасу <Arrow /></a>
+      </div>
+    </div>
+    <nav class="scheme" aria-label="Напрямки, де стоять площини">
+      <p class="scheme__node">Житомир</p>
+      <svg class="scheme__bends" viewBox="0 0 120 220" width="120" height="220" aria-hidden="true" focusable="false">
+        {ys.map((y, i) => <path style={`--i:${i}`} d={y === 110 ? "M16 110 H120" : `M16 110 H36 L100 ${y} H120`} />)}
+        <circle class="scheme__dot" cx="16" cy="110" r="12" />
+        <circle class="scheme__dot-in" cx="16" cy="110" r="5" />
+      </svg>
+      <ol class="scheme__routes">
+        {routes.map((r, i) => (
+          <li>
+            <a class="route" href={r.href} style={`--i:${i}`}>
+              <span class="route__line" aria-hidden="true"></span>
+              <span class="route__label">{r.label}</span>
+              <Arrow class="route__arrow" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </div>
+</Section>

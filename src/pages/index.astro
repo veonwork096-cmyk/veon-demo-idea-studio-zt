@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Locations from "../components/Locations.astro";
+import Formats from "../components/Formats.astro";
+import Print from "../components/Print.astro";
+import About from "../components/About.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contacts } from "../data/site";
+
+const title = "Реклама на білбордах і призмах у Житомирі — Ідея-Студія";
+const description = "Власні білборди 6×3, призми й лайтбокси в Житомирі та на трасах на Київ, Рівне, Бердичів. Друк постерів і поліграфія під ключ. Тел. 097 372 17 17.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Ідея-Студія",
+  legalName: contacts.legalName,
+  telephone: "+380973721717",
+  email: contacts.email,
+  areaServed: "Житомирська область",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Домбровського, 28",
+    addressLocality: "Житомир",
+    postalCode: "10003",
+    addressCountry: "UA",
+  },
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Locations />
+  <Formats />
+  <Print />
+  <About />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

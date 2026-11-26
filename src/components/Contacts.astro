@@ -1,0 +1,17 @@
+---
+import Section from "./Section.astro";
+import { contacts, mailto } from "../data/site";
+---
+<Section id="contacts" class="contacts">
+  <div class="container contacts__in">
+    <h2>Контакти</h2>
+    <a class="contacts__phone num" href={contacts.phoneHref}><span class="visually-hidden">Подзвонити: </span>{contacts.phoneDisplay}</a>
+    <a class="contacts__mail" href={mailto("Запит щодо реклами")}>{contacts.email}</a>
+    <p class="contacts__hint">Що вказати в листі: район або трасу, формат і період розміщення.</p>
+    <div class="contacts__meta">
+      <p class="contacts__addr">{contacts.address}</p>
+      <p class="contacts__legal">{contacts.legalName}</p>
+      <p class="contacts__org"><a class="textlink" href={mailto("Запит від організації")}>Офіційний запит від організації</a></p>
+    </div>
+  </div>
+</Section>

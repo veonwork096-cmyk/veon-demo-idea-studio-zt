@@ -1,0 +1,31 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, mailto, printHow, printWhat } from "../data/site";
+---
+<Section id="print" rec="R-113" class="print on-ink">
+  <div class="container print__in">
+    <div class="print__head">
+      <h2>Поліграфія під ключ</h2>
+      <p class="print__lead">Від дизайну до пакування. Розрахуємо під ваш тираж і термін.</p>
+    </div>
+    <div class="print__lists">
+      <div class="print__group">
+        <h3>Як друкуємо</h3>
+        <ul class="plate">{printHow.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="print__group">
+        <h3>Що друкуємо</h3>
+        <ul class="plate">{printWhat.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+    <div class="print__foot">
+      <p class="print__poster">Постер для вашої площини теж надрукуємо.</p>
+      <div class="print__actions">
+        <a class="btn btn--primary" href={contacts.phoneHref}>Подзвонити</a>
+        <a class="btn btn--ghost" href={mailto("Поліграфія")}>Написати про друк</a>
+      </div>
+      <FutureLink note="Розділ у розробці" class="future-text">Усі види друку</FutureLink>
+    </div>
+  </div>
+</Section>

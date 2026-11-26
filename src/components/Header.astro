@@ -1,0 +1,34 @@
+---
+import { asset } from "../lib/paths";
+import { contacts, mailto } from "../data/site";
+const nav = [
+  { href: "#locations", label: "Площини" },
+  { href: "#formats", label: "Формати" },
+  { href: "#print", label: "Поліграфія" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-hdr data-rec="R-102,R-303,R-305">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#hero">
+      <picture>
+        <source type="image/webp" srcset={`${asset("img/idea-logo-160.webp")} 160w, ${asset("img/idea-logo-240.webp")} 240w`} sizes="80px" />
+        <img src={asset("img/idea-logo-240.png")} width="80" height="53" alt="Ідея-Студія, на початок сторінки" decoding="async" fetchpriority="high" />
+      </picture>
+    </a>
+    <nav class="hdr__nav" id="site-nav" aria-label="Головне меню" data-nav>
+      <ul class="hdr__list">
+        {nav.map((n) => <li><a class="hdr__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <a class="hdr__mail" href={mailto("Запит щодо реклами")}>{contacts.email}</a>
+    </nav>
+    <a class="btn btn--primary hdr__call nowrap" href={contacts.phoneHref}>
+      <span class="hdr__call-full">{contacts.phoneDisplay}</span>
+      <span class="hdr__call-short">Подзвонити</span>
+    </a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
+      <span class="hdr__burger-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="hdr__burger-text">Меню</span>
+    </button>
+  </div>
+</header>

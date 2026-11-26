@@ -1,0 +1,82 @@
+---
+import Section from "./Section.astro";
+import { mailto } from "../data/site";
+---
+<Section id="formats" rec="R-114" class="fmt">
+  <div class="container">
+    <div class="fmt__head">
+      <h2>Формати</h2>
+      <p class="fmt__intro">Чотири види площин, від класичного борда до відеоборда. Підкажемо, який формат пасує вашій задачі.</p>
+    </div>
+    <div class="formats">
+      <article class="format format--board">
+        <div class="format__stage" aria-hidden="true">
+          <div class="frame frame--board">
+            <span class="frame__size">6 × 3 м</span>
+            <span class="dim dim--w"><span>6 м</span></span>
+            <span class="dim dim--h"><span>3 м</span></span>
+          </div>
+        </div>
+        <div class="format__body">
+          <h3>Борд</h3>
+          <p>Класичний білборд. Найпопулярніший розмір 6 × 3 м.</p>
+          <p class="format__where">Де стоїть: вулиці Житомира й траси області.</p>
+          <a class="textlink" href={mailto("Формат: борд 6 × 3 м")}>Запитати про борд</a>
+        </div>
+      </article>
+      <article class="format format--light">
+        <div class="format__stage" aria-hidden="true">
+          <div class="frame frame--light">
+            <span class="frame__inner poster poster--light">
+              <span class="poster__big">Ваша реклама тут</span>
+              <span class="poster__small num">097 372 17 17</span>
+            </span>
+          </div>
+        </div>
+        <div class="format__body">
+          <h3>Лайтбокс</h3>
+          <p>Короб із зображенням, компактний формат.</p>
+          <p class="format__where">Де стоїть: опори освітлення, стовпи, стіни будівель.</p>
+          <a class="textlink" href={mailto("Формат: лайтбокс")}>Запитати про лайтбокс</a>
+        </div>
+      </article>
+      <article class="format format--prism">
+        <div class="format__stage" aria-hidden="true">
+          <div class="frame frame--prism">
+            <div class="prism">
+              <div class="prism__rot">
+                <span class="prism__face" style="--f:0">Ваш логотип</span>
+                <span class="prism__face" style="--f:1">Ваша акція</span>
+                <span class="prism__face" style="--f:2">Ваш телефон</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="format__body">
+          <h3>Призма</h3>
+          <p>Тригранні поверхні, що обертаються: на одній площині по черзі три зображення.</p>
+          <p class="format__where">Адреси призм підкажемо телефоном.</p>
+          <a class="textlink" href={mailto("Формат: призма")}>Запитати про призму</a>
+        </div>
+      </article>
+      <article class="format format--video">
+        <div class="format__stage" aria-hidden="true">
+          <div class="frame frame--video">
+            <span class="frame__raster">
+              <span class="poster poster--video">
+                <span class="poster__play"></span>
+                <span class="poster__big">Ваш ролик</span>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div class="format__body">
+          <h3>Відеоборд</h3>
+          <p>Екран, на якому показують ролик або змінні зображення.</p>
+          <p class="format__where">Адреси й умови розміщення підкажемо телефоном.</p>
+          <a class="textlink" href={mailto("Формат: відеоборд")}>Запитати про відеоборд</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</Section>
